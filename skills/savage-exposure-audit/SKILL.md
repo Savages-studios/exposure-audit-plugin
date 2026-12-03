@@ -31,7 +31,7 @@ standard library only.
 
 ## What it checks
 
-- DNS A/AAAA/MX/TXT/NS/CAA records and the DMARC policy at `_dmarc`
+- DNS TXT records (SPF, and the DMARC policy at `_dmarc`), MX, and CAA records
 - SPF presence and posture (missing, softfail `~all`, or strict)
 - TLS handshake: protocol version, certificate issuer, verification
 - HTTP security headers on the apex and the `www` host (and whether the

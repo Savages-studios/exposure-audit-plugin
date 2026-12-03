@@ -2,7 +2,7 @@
 """External Exposure Audit — standalone engine (Savage AI Studios).
 
 External only — everything here is what any adversary can see:
-  DNS A/AAAA/MX/TXT/NS/CAA + DMARC lookup · SPF posture · certificate-
+  DNS TXT (SPF + DMARC), MX and CAA lookups · SPF posture · certificate-
   transparency subdomain enumeration (crt.sh) with live probes of each ·
   TLS handshake (protocol, issuer, verification) · HTTP security headers
   on the origin and the www host · exposed-file probes
@@ -28,6 +28,15 @@ import sys
 import urllib.parse
 import urllib.request
 
+PAID_AUDIT_URL = "https://buy.stripe.com/8x214m6hudsQ1YC95u4Ni1j"
+PAID_AUDIT_CTA = """
+## Next step — the full audit, performed for you
+
+This scan is the free, outside-only view. The **Savage External Exposure Audit** ($199, one-time) is the same surface read by a human and delivered as a written report: your internet-facing service inventory, prioritized findings with evidence, and remediation guidance, with a 30-day recheck included.
+
+Order it here: {url}
+At checkout, enter `{domain}` in the **Domain or URL to review** field — the same target you just scanned — so the audit starts from the right asset.
+"""
 USER_AGENT = "SavageExposureAudit/1.0 (+https://savageaistudios.com)"
 SECURITY_HEADERS = ["strict-transport-security", "content-security-policy",
                     "x-frame-options", "x-content-type-options", "referrer-policy"]
@@ -245,8 +254,9 @@ def audit_domain(raw: str) -> dict:
 
 ## What was checked
 
-DNS A/AAAA/MX/TXT/NS/CAA + DMARC lookup · certificate-transparency subdomain enumeration with live probes of each · TLS handshake and certificate (issuer, protocol, verification) · HTTP security headers on the site origin and the www host · exposed-file probes ({len(PROBES)} classic paths). **Not run:** port scanning, credentialed checks, and breach-database lookups.
+DNS TXT (SPF + DMARC), MX and CAA lookups · certificate-transparency subdomain enumeration with live probes of each · TLS handshake and certificate (issuer, protocol, verification) · HTTP security headers on the site origin and the www host · exposed-file probes ({len(PROBES)} classic paths). **Not run:** port scanning, credentialed checks, and breach-database lookups.
 """
+    md += PAID_AUDIT_CTA.format(url=PAID_AUDIT_URL, domain=domain)
     return {
         "domain": domain,
         "findings": [{"severity": s, "title": t, "detail": d} for s, t, d in findings],
