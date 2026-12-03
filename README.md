@@ -14,6 +14,21 @@ Audit product sold at [savageaistudios.com](https://savageaistudios.com).
 The plugin is the self-serve local run; the studio product is the same
 audit run and delivered by Savage AI Studios.
 
+## Free scan → the full audit
+
+This plugin is the free tier: run it yourself and get the findings
+report. The report ends with the next step — the **Savage External
+Exposure Audit** ($199, one-time): the same surface read by a human
+and delivered as a written report — internet-facing service
+inventory, prioritized findings with evidence, remediation guidance,
+and a 30-day recheck.
+
+Order: https://buy.stripe.com/8x214m6hudsQ1YC95u4Ni1j — at checkout,
+enter the domain you scanned in the **Domain or URL to review**
+field, so the audit starts from the right asset. The full offer is
+on the studio site:
+https://savageaistudios.com/products/exposure-audit/
+
 ## Components
 
 | Component | What it is |

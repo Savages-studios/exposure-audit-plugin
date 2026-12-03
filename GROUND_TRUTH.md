@@ -49,8 +49,12 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
   anything behind authentication.
 - **The plugin is not a revenue path by itself.** This repo is free
   distribution (public, MIT). The paid Exposure Audit is a separate
-  service offer; nothing in this tree takes payment, books the
-  service, or delivers the paid engagement.
+  service offer; nothing in this tree takes payment or delivers the
+  paid engagement. Since the funnel packaging (2026-12-03), the
+  engine's report ends with a call-to-action pointing at the paid
+  audit's canonical checkout link; the handoff is the checkout's
+  `domain_or_url_to_review` field, which takes the same domain the
+  plugin scanned.
 - **There is no test suite and no CI in this repo.** The engine's
   proof is the 2026-12-03 live run recorded above and the MCP
   handshake — real executions, not a regression suite. Findings
