@@ -55,8 +55,14 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
   audit's canonical checkout link; the handoff is the checkout's
   `domain_or_url_to_review` field, which takes the same domain the
   plugin scanned.
-- **There is no test suite and no CI in this repo.** The engine's
-  proof is the 2026-12-03 live run recorded above and the MCP
-  handshake — real executions, not a regression suite. Findings
-  quality on other domains is as good as the checks listed; no
-  broader accuracy claim is made or evidenced.
+- **There is no CI in this repo.** A regression suite now exists
+  (`tests/test_exposure_audit.py`, stdlib `unittest`, 26 tests, all
+  passing 2026-12-09) covering the verdict-accuracy fixes of that date:
+  SPF terminal-mechanism grading (`+all` is a HIGH permissive finding,
+  never "strict"), the CT subdomain filter (only the domain and its true
+  subdomains are probed — look-alike domains are excluded), exposed-file
+  content signatures plus a catch-all baseline (a uniform 200 is not an
+  exposure), and the failure-vs-absence contract (a failed lookup raises
+  `LookupFailed` and the check is reported under "Could not verify"
+  instead of producing a finding). The engine's earlier proof is the
+  2026-12-03 live run recorded above and the MCP handshake.
